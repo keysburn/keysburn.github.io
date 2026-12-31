@@ -1,0 +1,195 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}',
+  $font-family-base: ('Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif),
+  $font-family-heading: ('Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif)
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* 이 파일은 테마의 같은 이름 파일을 대체한다. 위 블록은 테마 원본과 맞춰 유지할 것 */
+
+$code-font: D2Coding, Consolas, monospace;
+
+/* ---------- 색상 ---------- */
+
+:root[data-bs-theme='light'] {
+  --accent: #c2410c;
+  --accent-soft: #fff3ec;
+  --line: #e8e8ea;
+
+  --text-color: #33353b;
+  --text-muted-color: #6b6e76;
+  --heading-color: #17181c;
+  --main-border-color: var(--line);
+  --link-color: var(--accent);
+  --link-underline-color: #f3c9b3;
+  --toc-highlight: var(--accent);
+
+  --sidebar-bg: #fafafa;
+  --sidebar-border-color: var(--line);
+  --sidebar-muted-color: #55585f;
+  --sidebar-active-color: var(--accent);
+  --sidebar-hover-bg: var(--accent-soft);
+  --site-title-color: #17181c;
+  --site-subtitle-color: #6b6e76;
+
+  --search-border-color: var(--line);
+  --tag-border: var(--line);
+  --tag-hover: var(--accent-soft);
+
+  /* Rouge가 모르는 문법(설정 파일의 __변수__ 등)에 빨간 칸이 생기는 것을 막는다 */
+  .highlight .err {
+    color: inherit;
+    background: none;
+  }
+}
+
+/* ---------- 글꼴 ---------- */
+
+code,
+pre {
+  font-family: $code-font;
+}
+
+#topbar-title {
+  font-family: inherit;
+}
+
+/* ---------- 사이드바 ---------- */
+
+#sidebar {
+  .site-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  /* 한글 이탤릭은 글자를 억지로 기울여 뭉개지므로 해제 (테마가 !important 클래스를 사용) */
+  .site-subtitle {
+    font-style: normal !important;
+  }
+}
+
+/* ---------- 홈 ---------- */
+
+#home-intro {
+  padding-top: 1.5rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--line);
+  word-break: keep-all;
+
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-muted-color);
+    line-height: 1.65;
+  }
+
+  + #post-list {
+    margin-top: 0;
+  }
+}
+
+#post-list {
+  .card-wrapper.card {
+    margin-bottom: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+
+    &:hover .card-title {
+      color: var(--accent) !important; /* 테마가 제목 색을 !important로 지정 */
+    }
+  }
+
+  .post-preview {
+    background: none;
+    box-shadow: none;
+
+    &:hover::before {
+      opacity: 0;
+    }
+  }
+
+  .card .card-body {
+    padding: 1.75rem 0 0.5rem;
+
+    .card-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+
+    .card-text.content p {
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+  }
+
+  .stack-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding-bottom: 1.75rem;
+
+    a {
+      padding: 0.1rem 0.5rem;
+      border-radius: 4px;
+      background: #f3f3f5;
+      color: #4b4e56;
+      font-family: $code-font;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      text-decoration: none;
+
+      &:hover {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+    }
+  }
+}
+
+/* ---------- 글 본문 ---------- */
+
+article {
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+  }
+
+  header .post-desc {
+    color: var(--text-muted-color);
+    font-weight: 400 !important; /* 테마의 fw-light 클래스가 !important */
+    word-break: keep-all;
+  }
+
+  .content {
+    line-height: 1.85;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+}
+
+.post-tag:hover {
+  color: var(--accent);
+}
